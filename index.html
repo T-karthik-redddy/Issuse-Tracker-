@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Issue Command Center – a fast, offline issue tracker with a glass-style dashboard.">
+<title>Issue Command Center</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%236366F1'/><path d='M50 20 18 36l32 16 32-16-32-16zM18 64l32 16 32-16M18 50l32 16 32-16' fill='none' stroke='white' stroke-width='7' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wall"><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+  <header class="glassbar">
+    <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div>
+    <div class="grow">
+      <div class="ttl"><span class="tname" id="appName">Issue Command Center</span></div>
+      <div class="sub">Track, filter and close issues · saved in this browser</div>
+    </div>
+    <button class="btn-new" id="btnNew">＋ <span>New Issue</span></button>
+    <button class="icon-btn" id="btnImport" title="Import from Excel / CSV"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></button>
+    <button class="icon-btn" id="btnExport" title="Export to Excel / CSV"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></button>
+    <button class="icon-btn" id="btnSettings" title="Settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <button class="icon-btn" id="btnTheme" title="Colour theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A5.7 5.7 0 0 0 22 9.7C22 5.4 17.5 2 12 2z"/></svg></button>
+    <button class="icon-btn" id="btnDark" title="Dark mode"></button>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="bar">
+    <div class="tabs glassbar" id="tabs">
+      <span class="pill-ind" id="ind"></span>
+      <button class="tab on" data-view="list">☰ All Issues</button>
+      <button class="tab" data-view="board">▦ Board</button>
+      <button class="tab" data-view="insights">▥ Insights</button>
+    </div>
+    <div class="showing" id="showing"></div>
+  </div>
+
+  <section class="panel filters">
+    <div class="frow">
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:var(--ter)"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Search by issue ID, description, module, assignee…"></label>
+      <button class="fbtn" id="fMod">All Modules ▾</button>
+      <button class="fbtn" id="fPri">All Priorities ▾</button>
+      <button class="fbtn" id="fDate">📅 Date Range ▾</button>
+      <button class="fbtn" id="fSort">⇅ Sort: Default ▾</button>
+    </div>
+    <div class="status-row" id="statusRow"></div>
+    <div class="active-chips" id="activeChips"></div>
+  </section>
+
+  <section class="panel summary" id="summary"></section>
+
+  <main id="view"></main>
+  <div class="foot">Your issues are stored only in this browser. Use Settings → Export to back them up.</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
