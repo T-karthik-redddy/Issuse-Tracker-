@@ -11,10 +11,11 @@ A simple issue tracker built with plain HTML, CSS and JavaScript, with a glass-s
 - 5 colour themes plus dark mode
 - Works on desktop, tablet and phone
 - Export to Excel (.xlsx) or CSV, and import that file back to restore your issues
-- Backup file (.json) that also keeps screenshots
+- Backup file (.json) that also keeps screenshotS
 
 ## Run it
 Open `index.html` in a browser. Your data is saved in that browser (localStorage).
+<img width="1324" height="675" alt="image" src="https://github.com/user-attachments/assets/18495505-0817-4881-b8c3-5800d45768af" />
 
 ## Put it on GitHub Pages
 1. Upload `index.html`, `style.css`, `script.js` and this README to a repository.
